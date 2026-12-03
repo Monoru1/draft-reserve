@@ -1,0 +1,40 @@
+name: PyCharm code review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and verify official PyCharm distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="pycharm-2026.3.0.2.tar.gz"
+          source="https://download.jetbrains.com/python/$bundle"
+          curl -fLSs --retry 2 --max-time 240 "$source" -o "$RUNNER_TEMP/$bundle"
+          sum="$(curl -fLSs --max-time 20 "$source.sha256" | awk 'NR==1 {print $1}')"
+          [[ "$sum" =~ ^[0-9a-f]{64}$ ]]
+          ( cd "$RUNNER_TEMP"; printf '%s  %s\n' "$sum" "$bundle" | sha256sum -c )
+          mkdir -p "$RUNNER_TEMP/jetbrains"
+          tar -xzf "$RUNNER_TEMP/$bundle" -C "$RUNNER_TEMP/jetbrains" --strip-components=1
+      - name: Run PyCharm inspections and independent tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYCHARM_JDK="$RUNNER_TEMP/jetbrains/jbr"
+          mkdir -p "$RUNNER_TEMP/draft-pycharm-inspections"
+          "$RUNNER_TEMP/jetbrains/bin/pycharm.sh" inspect "$GITHUB_WORKSPACE" \
+            "$GITHUB_WORKSPACE/pycharm-review.xml" "$RUNNER_TEMP/draft-pycharm-inspections" -v2
+          python3 -m unittest -v
+          python3 build_static.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pycharm-inspections
+          path: ${{ runner.temp }}/draft-pycharm-inspections
+          if-no-files-found: warn
