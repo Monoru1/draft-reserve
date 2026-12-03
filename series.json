@@ -1,0 +1,14 @@
+{
+  "pools": {
+    "top": ["Kestrel", "Aster", "Maple"],
+    "jungle": ["Moth", "Birch"],
+    "mid": ["Kestrel", "Cedar"],
+    "bot": ["Dawn", "Echo"],
+    "support": ["Fern", "Grove"]
+  },
+  "history": [
+    {"blue": ["Ash", "Bee", "Fox", "Hare", "Ivy"],
+     "red": ["Lynx", "Orchid", "Reed", "Moth", "Sage"]}
+  ],
+  "bans": ["Cedar"]
+}
