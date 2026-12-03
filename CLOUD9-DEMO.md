@@ -1,29 +1,23 @@
-# Draft Reserve | Cloud9 demo cut (85 seconds)
+# Draft Reserve | Methodology and judge walkthrough
 
-Record only the app and presenter audio, no accounts or credentials. Opening and results sections feature the English demo. The sample is synthetic and clearly labeled. No claim about picks predicting wins.
+**Track:** Category 2, Macro Scouting & Draft Management System.  
+**Demo:** https://draft-reserve.netlify.app/
 
-- **0–12s / the problem:** “You’re between games in a Fearless series. The other team’s picks can remove tools from your own champion pool. Can you still cover five roles after the next ban?”
-- **12–27s / baseline:** Open the sample. Show the prior-picks count and five distinct champions. Explain that prior picks lock both teams out; current standard bans are separate.
-- **27–48s / stress test:** Select the critical Kestrel ban. Mid has no available choice; the verdict changes without editing the saved baseline. Clear the scenario.
-- **48–66s / repair:** Add Sparrow to Mid. Show Kestrel disappearing from the critical list. Simulate Birch instead to reveal the remaining jungle dependency.
-- **66–85s / evidence:** Show the counts from the official GRID three-game audit and explain that role reserves in the demonstration are fictional. End on the value: identify which one additional option to prepare before the next game.
+## Method
 
-## Submission checklist
+The coach enters the team's champion reserves by role, both teams' completed-game picks, and any current standard bans. The click-to-pick interaction was requested by the entrant; Astra assisted with design, code, testing and demo narration. The prototype concept and forecast design were proposed with AI assistance.
 
-- Main category: LoL Macro Scouting & Draft Management System.
-- Verify a material use of a qualifying JetBrains tool, describe it truthfully and capture proof.
-- Host the static demo publicly using the Netlify package; verify keyboard and touch flows and production headers.
-- Public repository with runnable source, build instructions and license; do not include GRID data copies.
-- Record an English demo under three minutes and upload it publicly.
-- Check entrant originality, names/permissions and eligibility before submitting. Deadline 12 January 2027, 20:00 Paris.
-- The prototype is not public or submitted. The storyboard is not a recorded video.
+The engine models one pool per role and searches for a matching of five distinct champions. In an invalid state, it finds a smallest set of roles sharing too few distinct options. For a valid lineup it tests each additional individual ban to identify which bans would break coverage. For the next-game forecast, completed picks and both sides' proposed picks carry over; current standard bans reset. The result assumes no new standard bans until one is considered in the stress test, and it is not a simulation of live pick order or match outcomes.
 
-Sources: [Cloud9 rules](https://cloud9.devpost.com/rules), [Riot Fearless Draft](https://lolesports.com/en-US/news/lol-esports-in-2025), [GRID starter kit](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter).
+## Reproduce the demo
 
-## Click-to-pick
-Use **Try a League draft** to load an illustrative roster. Edit each role reserve
-by clicking champion cards, then click the role slots in the two plans to try
-different compositions. An own-team slot only shows that role's reserve. Banned,
-previously played, and already assigned champions cannot be newly picked in a plan.
-The offline roster contains champion names only (Data Dragon patch 16.23.1),
-not Riot artwork, player data, or patch-based role recommendations.
+1. Select **Try a League draft**. Plan A leaves no Mid option for Game 2, while Plan B covers all five roles.
+2. In **Plan A → Top**, select Aatrox instead of Yone. Yone remains available for Mid in Game 2.
+3. In **Plan A opponent picks**, replace Ornn with Yone. Apply: Plan A loses Mid again; Plan B is unchanged.
+4. In **Current standard bans**, add Ahri. Both current plans are then flagged, rather than producing a forecast from illegal inputs.
+
+## JetBrains and verification
+
+PyCharm's inspection CLI ran against the initial Python reference implementation using the repository's inspection profile. [The recorded run](https://github.com/Monoru1/draft-reserve/actions/runs/47081725828) ran the Python suite and the static build at that baseline. For the current browser version, run `python3 -m unittest -v` and `node test-forecast.js`. The visual interaction was also checked in Chromium on desktop and a 390 px viewport. Do not equate the prior PyCharm run with inspection of the current UI files.
+
+The demos use illustrative teams, not Cloud9 player data. The local name list is based on the Data Dragon 16.23.1 champion catalog; no Riot artwork or GRID data files are distributed.
