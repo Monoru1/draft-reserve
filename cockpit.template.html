@@ -13,13 +13,19 @@ button{color:var(--text);background:#243654;border:1px solid var(--line);border-
 .chip{background:#53391d;color:#fff4d9;border-color:#956839}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.minor{font-size:.84rem;padding:5px 9px}
 .game{margin:12px 0;padding:12px;display:grid;gap:8px;border:1px solid var(--line);border-radius:9px}.game button{justify-self:end}
 details{margin:17px 0}summary{cursor:pointer;font-weight:700}.rolelist{list-style:none;padding:0;margin:13px 0}.rolelist li{display:grid;grid-template-columns:5em 1fr auto;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}small,#scenario{color:var(--muted)}.good{color:var(--lime)}.bad,.finding{color:var(--warn)}.stage{font-size:.85em}
-footer{margin-top:20px;color:var(--muted);font-size:.85rem}
-@media(max-width:740px){.columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+.compare{margin-top:18px}.forecast-card{padding:14px;border:1px solid var(--line);border-radius:11px;min-width:0}.forecast-card h3{margin:0 0 8px}.forecast-card .rolelist span{overflow-wrap:anywhere}.plan-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.compare label{margin-bottom:8px}footer{margin-top:20px;color:var(--muted);font-size:.85rem}
+@media(max-width:740px){.columns,.compare .grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}}
 @media(max-width:340px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><div><p class="eyebrow">FEARLESS DRAFT · COACH'S DESK</p><h1>Draft Reserve</h1><p>Know which extra ban breaks your five-role lineup.</p></div><button id="example" type="button">Reset example</button></header>
 <div class="columns"><section class="panel" id="draft"><h2>Role reserves</h2><p>Separate champion names with commas.</p><div id="pools" class="grid"></div>
 <details><summary>Finished games and current bans</summary><div id="games"></div><button id="add-game" type="button">Add finished game</button><p></p><label>Current standard bans<input id="bans" placeholder="Champion, Champion…"></label></details>
 </section><section class="panel"><p id="stage" class="stage"></p><p id="scenario"></p><button id="reset-scenario" class="minor" type="button" hidden>Clear simulated ban</button><div id="output" aria-live="polite"></div></section></div>
+<details id="comparison" class="panel compare"><summary>Compare two plans for the next game</summary>
+<p>Enter your picks in order: Top, Jungle, Mid, Bot, Support. Add five opponent picks per plan, in any order. Next game assumes no new standard bans.</p>
+<div class="plan-buttons"><button id="plan-example" type="button">Load planning example</button><button id="compare-plans" type="button">Compare plans</button></div>
+<div class="grid"><div><h3>Plan A</h3><label>Plan A: your five picks<input id="own-a"></label><label>Plan A: opponent’s five picks<input id="enemy-a"></label></div>
+<div><h3>Plan B</h3><label>Plan B: your five picks<input id="own-b"></label><label>Plan B: opponent’s five picks<input id="enemy-b"></label></div></div>
+<p id="forecast-label"></p><div id="comparison-results" class="grid" aria-live="polite"></div></details>
 <footer>Offline prototype. Sample picks are fictional. Checks five distinct picks, not match outcomes or the entire draft order.</footer></main>
 <script>/*INLINE*/</script></body></html>
