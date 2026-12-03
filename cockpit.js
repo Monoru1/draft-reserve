@@ -1,6 +1,8 @@
 "use strict";
 const roles = ["Top", "Jungle", "Mid", "Bot", "Support"];
-const split = s => [...new Set(s.split(/[,\n]+/).map(x => x.trim()).filter(Boolean))];
+const championKey = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const championNames = new Map((typeof championCatalog === "undefined" ? [] : championCatalog).map(c=>[championKey(c),c]));
+const split = s => [...new Set(s.split(/[,\n]+/).map(x => x.trim()).filter(Boolean).map(c=>championNames.get(championKey(c))||c))];
 function solve(pools, excluded) {
   const choices = pools.map(cs => [...new Set(cs)].filter(c => !excluded.has(c)).sort());
   const owners = new Map(), picks = [];
@@ -103,11 +105,11 @@ if(typeof document!=="undefined") {
    }
  }
  function planningExample(){
-   ["Aster, Kestrel, Maple","Moth, Birch","Kestrel, Cedar","Dawn, Echo","Fern, Grove"].forEach((v,i)=>pinputs[i].value=v);
-   e("games").replaceChildren();e("bans").value="Maple";
-   e("own-a").value="Kestrel, Moth, Cedar, Dawn, Fern";
-   e("own-b").value="Aster, Moth, Cedar, Dawn, Fern";
-   e("enemy-a").value=e("enemy-b").value="Ash, Bee, Fox, Hare, Ivy";
+   ["Aatrox, Yone, Gnar","Vi, Sejuani","Yone, Ahri","Jinx, Ezreal","Braum, Leona"].forEach((v,i)=>pinputs[i].value=v);
+   e("games").replaceChildren();e("bans").value="Gnar";
+   e("own-a").value="Yone, Vi, Ahri, Jinx, Braum";
+   e("own-b").value="Aatrox, Vi, Ahri, Jinx, Braum";
+   e("enemy-a").value=e("enemy-b").value="Ornn, Lee Sin, Orianna, Ashe, Rakan";
    denied="";e("comparison").open=true;render();
  }
 

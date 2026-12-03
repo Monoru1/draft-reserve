@@ -2,6 +2,7 @@
 from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
+import json
 import re
 
 base = Path(__file__).parent
@@ -9,6 +10,9 @@ dest = base / "dist"
 dest.mkdir(exist_ok=True)
 template = (base / "cockpit.template.html").read_text(encoding="utf-8")
 script = (base / "cockpit.js").read_text(encoding="utf-8")
+names = json.loads((base / "champions.json").read_text(encoding="utf-8"))
+catalog = "const championCatalog = " + json.dumps(names).replace("<", "\\u003c") + ";\n"
+script = catalog + script + "\n" + (base / "champion-picker.js").read_text(encoding="utf-8")
 html = template.replace("/*INLINE*/", script)
 assert html != template and html.count("<script>") == 1
 style = re.search(r"<style>(.*?)</style>", html, re.DOTALL).group(1)
