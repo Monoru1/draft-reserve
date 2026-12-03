@@ -1,15 +1,18 @@
 # Draft Reserve
 
-Fearless Draft workbench: find a legal five-role lineup, simulate critical bans, and identify a role bottleneck. Included example data is synthetic. No external API or credentials.
+Draft Reserve helps coaches compare two Fearless draft plans and check what each leaves for the next game. It runs locally in the browser without accounts or an API.
 
-[Open the live Netlify demo](https://draft-reserve.netlify.app/).
+- [Try the live demo](https://draft-reserve.netlify.app/)
+- [Methodology and test walkthrough](CLOUD9-DEMO.md)
 
-## Run
+## Run locally
 
-Run `python3 build_static.py` and open `dist/index.html` in a browser. The build is self-contained and does not send data. Run `python3 -m unittest -v` for the Python reference tests.
+Requires Python 3 for the static build. Run `python3 build_static.py` and open `dist/index.html`. The output is self-contained and works offline.
 
-## Data and scope
+## Verify
 
-GRID data is not included. Anyone permitted to use the official Cloud9 starter kit can pass its local metadata directory to `check_grid.py` for a series audit. The application measures lineup feasibility, not match probabilities.
+`python3 -m unittest -v` checks the reference matching engine. `node test-forecast.js` checks the browser's draft forecast logic. [PyCharm inspection evidence](https://github.com/Monoru1/draft-reserve/actions/runs/47081725828) covers the earlier Python baseline, not the current browser release.
 
-Status: development prototype. [PyCharm review and build passed in Actions](https://github.com/Monoru1/draft-reserve/actions/runs/47081725828). This project has not been submitted to Cloud9.
+Select **Try a League draft**, then compare Plans A and B. Change **Plan A → Top** from Yone to Aatrox and check that Yone becomes available in Mid next game.
+
+The sample team pools are illustrative; this is not a prediction tool or a full draft-order simulator. Champion names are for identification; no official images, logos or GRID files are shipped.
