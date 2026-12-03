@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draft Reserve | Coach's desk</title>
+<style>
+:root{color-scheme:dark;--base:#0a101c;--panel:#131e30;--text:#f0f3f8;--muted:#a9bad1;--line:#31435d;--lime:#aaf3bd;--warn:#ffd08c}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--base);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1160px,100%);margin:auto;padding:clamp(16px,4vw,48px)}
+header{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.eyebrow{letter-spacing:.18em;color:var(--lime);font-weight:750;font-size:.74rem;margin:0}h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.06em;margin:.1em 0}h2{font-size:1.22rem;margin:0 0 .55rem}p{margin:.4em 0;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+label{display:grid;gap:5px;font-weight:650;font-size:.87rem}input{width:100%;min-width:0;background:#0b1525;border:1px solid var(--line);padding:9px 10px;border-radius:8px;color:var(--text);font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid #aff6ff;outline-offset:3px}
+button{color:var(--text);background:#243654;border:1px solid var(--line);border-radius:9px;font:inherit;padding:8px 14px;cursor:pointer}button[hidden]{display:none}
+.chip{background:#53391d;color:#fff4d9;border-color:#956839}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.minor{font-size:.84rem;padding:5px 9px}
+.game{margin:12px 0;padding:12px;display:grid;gap:8px;border:1px solid var(--line);border-radius:9px}.game button{justify-self:end}
+details{margin:17px 0}summary{cursor:pointer;font-weight:700}.rolelist{list-style:none;padding:0;margin:13px 0}.rolelist li{display:grid;grid-template-columns:5em 1fr auto;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}small,#scenario{color:var(--muted)}.good{color:var(--lime)}.bad,.finding{color:var(--warn)}.stage{font-size:.85em}
+footer{margin-top:20px;color:var(--muted);font-size:.85rem}
+@media(max-width:740px){.columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div><p class="eyebrow">FEARLESS DRAFT · COACH'S DESK</p><h1>Draft Reserve</h1><p>Know which extra ban breaks your five-role lineup.</p></div><button id="example" type="button">Reset example</button></header>
+<div class="columns"><section class="panel" id="draft"><h2>Role reserves</h2><p>Separate champion names with commas.</p><div id="pools" class="grid"></div>
+<details><summary>Finished games and current bans</summary><div id="games"></div><button id="add-game" type="button">Add finished game</button><p></p><label>Current standard bans<input id="bans" placeholder="Champion, Champion…"></label></details>
+</section><section class="panel"><p id="stage" class="stage"></p><p id="scenario"></p><button id="reset-scenario" class="minor" type="button" hidden>Clear simulated ban</button><div id="output" aria-live="polite"></div></section></div>
+<footer>Offline prototype. Sample picks are fictional. Checks five distinct picks, not match outcomes or the entire draft order.</footer></main>
+<script>/*INLINE*/</script></body></html>
